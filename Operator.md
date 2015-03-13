@@ -1,1 +1,1 @@
-The _operator_ is one of the three key building blocks of a [micro pipeline](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline)
+The _operator_ is one of the key building blocks of a [micro pipeline](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline). Compared to [sources](https://github.com/ottogroup/SPQR/wiki/Source) and [emitters](https://github.com/ottogroup/SPQR/wiki/Emitter) it is used to execute any _operation_ on [messages](https://github.com/ottogroup/SPQR/wiki/Streaming-Data-Message) floating 
