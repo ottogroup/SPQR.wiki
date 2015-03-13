@@ -1,1 +1,1 @@
-Direct response operators process data on a _per message_ base. They are called from a surrounding [runtime environment](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator-Runtime-Environment)
+Direct response operators process data on a _per message_ base. They are called from a surrounding [runtime environment](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator-Runtime-Environment) for each incoming [message](https://github.com/ottogroup/SPQR/wiki/Streaming-Data-Message)
