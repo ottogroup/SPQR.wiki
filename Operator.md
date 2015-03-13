@@ -1,1 +1,1 @@
-# Introduction
+The _operator_ is one of the three key building blocks of a [micro pipeline]
