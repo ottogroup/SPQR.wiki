@@ -2,4 +2,4 @@ Direct response operators process data on a _per message_ base. They are called 
 
 Typically, direct response operators are used to filter data streams or enhance contained messages by replacing, reformatting or adding attributes. 
 
-To provide custom operators, the implementation must comply with the [DirectResponseOperator](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/operator/DirectResponseOperator.java) interface.
+To provide custom operators, each implementation must comply with the [DirectResponseOperator](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/operator/DirectResponseOperator.java) interface.
