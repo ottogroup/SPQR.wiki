@@ -1,1 +1,1 @@
-The _operator_ is one of the three key building blocks of a [micro pipeline]
+The _operator_ is one of the three key building blocks of a [micro pipeline](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline)
