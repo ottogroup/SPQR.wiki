@@ -1,0 +1,1 @@
+SPQR - stream processing and querying in realtime by Otto Group
