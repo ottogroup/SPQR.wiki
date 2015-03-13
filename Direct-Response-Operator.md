@@ -1,1 +1,1 @@
-.
+Direct response operators process data on a _per message_ base. They are called from a surrounding [runtime environment](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator-Runtime-Environment)
