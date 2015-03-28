@@ -17,7 +17,7 @@ As data source consumers are responsible for reading data from external sources,
 ## Emitter 
 The emitter component allows a pipeline to export its data to any sink type. Therefore it subscribes itself to either a source or an operator. As data may be intended for more than one sink a pipeline is allowed to have any number of emitters.
 
-[Lean more](https://github.com/ottogroup/ASAP/wiki/Data-Stream-Emitter) about emitters and [how to build](https://github.com/ottogroup/ASAP/wiki/BYO-Data-Stream-Emitter) them.
+[Lean more](https://github.com/ottogroup/SPQR/wiki/Emitter) about emitters and [how to build](https://github.com/ottogroup/SPQR/wiki/Build-your-own-SPQR-Emitter) them.
 
 # Asynchronism
 To achieve the overall goal of asynchronism each micro pipeline ensures that all messages floating through its components are processed independently and (possibly) in parallel. Therefore micro pipelines maintain their own [executor service](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/ExecutorService.html).
