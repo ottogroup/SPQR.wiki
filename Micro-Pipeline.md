@@ -10,9 +10,9 @@ With respect to its name, an element of this type consumes data from a source an
 Every pipeline specification must start with a source configuration to receive any data. A pipeline must provide at least one source per specification. [Learn more](https://github.com/ottogroup/SPQR/wiki/Source) about sources and [how to build](https://github.com/ottogroup/SPQR/wiki/Build-your-own-SPQR-Source) them.
 
 ## Operator
-As data source consumers are responsible for reading data from external sources, processor elements provide features to filter or modify transferred data, eg. filter by content or aggregate. Every pipeline is allowed to have any number of operators, it may even have none at all. 
+As data source consumers are responsible for reading data from external sources, processor elements provide features to filter or modify transferred data, eg. filter by content or [aggregate](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-json/src/main/java/com/ottogroup/bi/spqr/operator/json/aggregator). Every pipeline is allowed to have any number of operators, it may even have none at all. 
 
-[Learn more](https://github.com/ottogroup/ASAP/wiki/Data-Stream-Operator) about processors and [how to build](https://github.com/ottogroup/ASAP/wiki/BYO-Data-Stream-Operator) them.
+[Learn more](https://github.com/ottogroup/SPQR/wiki/Operator) about processors and [how to build](https://github.com/ottogroup/SPQR/wiki/Build-your-own-SPQR-Operator) them.
 
 ## Emitter 
 The emitter component allows a pipeline to export its data to any sink type. Therefore it subscribes itself to either a source or an operator. As data may be intended for more than one sink a pipeline is allowed to have any number of emitters.
