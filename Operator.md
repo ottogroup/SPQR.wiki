@@ -11,3 +11,5 @@ Delayed response operators receive a single message and return immediately to th
 
 ### Technical interface
 Although a [technical interface](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/operator/Operator.java) for an operator exists, it must be specified during implementation time wether to provide a [delayed response](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/operator/DelayedResponseOperator.java) or a [direct response](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/operator/DirectResponseOperator.java) operator.
+
+Both extend the common operator interface which does not suffice to create an operator at all. Thus implementations based on the common interface and annotated as being either a delayed or a direct response operator will fail to work in pipeline setups due to missing methods defined by the two distinct interfaces.
