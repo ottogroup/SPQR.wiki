@@ -29,3 +29,17 @@ public void initialize(Properties properties) throws
   this.running = true;
 }
 ```
+
+## shutdown
+The shutdown method is invoked by the surrounding micro pipeline. Typically this happens when the micro pipeline itself is shut down. But in case the micro pipeline tries to handle error situations on its own it may shut down and restart selected components on its own.
+
+When the shutdown method get triggered it must ensure that all consumed resources are freed and notified about the shutdown. 
+
+In the case of our random number generator, the shutdown method looks like this:
+
+```
+public boolean shutdown() {
+  this.running = false;
+  return true;
+}
+```
