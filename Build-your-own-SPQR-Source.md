@@ -1,4 +1,4 @@
-This tutorial will show you how to implement, annotated and deploy your own [source component](https://github.com/ottogroup/SPQR/wiki/Source). To keep the example as simple as possible, you will see how to write a random number generator that pushes data into a pipeline.
+This tutorial will show you how to implement, annotated and deploy your own [source component](https://github.com/ottogroup/SPQR/wiki/Source). To keep the example as simple as possible, you will see how to write a random number generator that pushes data into a pipeline. You can find the [complete listing](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/test/java/com/ottogroup/bi/spqr/pipeline/component/source/RandomNumberTestSource.java) in our repository.
 
 # The simple stuff
 Like all component implementations you are requested to provide getter and setter methods for accessing the component identifier and its type. Additionally, each source must provide a setter for [incoming message callbacks](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/source/IncomingMessageCallback.java).
