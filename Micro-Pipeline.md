@@ -5,7 +5,7 @@ To build a new micro pipeline the framework provides three different types of el
 * [data stream emitters](https://github.com/ottogroup/SPQR/wiki/Emitter) that export a stream of data to an arbitrary sink
 
 ## Data Source Consumer
-With respect to its name, an element of this type consumes data from a source and publishes it into the pipeline. It serves as an intermediary between an arbitrary source, eg. [Twitter](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-twitter), RDBMS tables, or click stream providers, and the configured operator elements.
+With respect to its name, an element of this type consumes data from a source and publishes it into the pipeline. It serves as an intermediary between an arbitrary source, eg. [Twitter](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-twitter), RDBMS tables, or click stream providers (eg. [webtrends](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-webtrends)), and the configured operator elements.
 
 Every pipeline specification must start with a source configuration to receive any data. A pipeline must provide at least one source per specification. [Learn more](https://github.com/ottogroup/SPQR/wiki/Source) about sources and [how to build](https://github.com/ottogroup/SPQR/wiki/Build-your-own-SPQR-Source) them.
 
