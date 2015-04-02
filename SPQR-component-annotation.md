@@ -2,7 +2,7 @@ All components ([source](https://github.com/ottogroup/SPQR/wiki/Source), [operat
 
 The annotation itself has four attributes to define the component:
 
-* [type](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/MicroPipelineComponentType.java): source, direct_response_operator, delayed_response_operator or emitter
+* [type](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/MicroPipelineComponentType.java): source, direct response operator, delayed response operator or emitter
 * name: unique identifier used from within [pipeline](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline) configuration to reference specific components
 * version: version of the component implementation
 * description: component description
