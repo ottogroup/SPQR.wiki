@@ -10,16 +10,15 @@ Each component provides two lifecycle methods that are - according to their name
 The initialize method does .. what it's name says: it may be used to initialize the component instance. It receives all key/value pairs provided to the component configuration which lives inside a pipeline definition. In this case, we parse a value from the properties that set the number of values to generate. Additionally, the caller may provide an optional seed applied to the random number generator.
 
 ```
-/**
- * @see com.ottogroup.bi.spqr.pipeline.component.MicroPipelineComponent#initialize(java.util.Properties)
- */
 public void initialize(Properties properties) throws
  RequiredInputMissingException, ComponentInitializationFailedException {
 
   this.maxNumGenerated = Integer.parseInt(StringUtils.trim(
-                             properties.getProperty(CFG_MAX_NUM_GENERATED)));
+      properties.getProperty(CFG_MAX_NUM_GENERATED)));
   try {
-    this.seed = Long.parseLong(StringUtils.trim(properties.getProperty(CFG_SEED)));
+    this.seed = Long.parseLong(
+              StringUtils.trim(properties.getProperty(CFG_SEED))
+    );
   } catch(Exception e) {
     //
   }
