@@ -1,1 +1,5 @@
-.
+Previous versions of the framework operated on messages of type [string](http://docs.oracle.com/javase/8/docs/api/java/lang/String.html) which - in most cases - contained an application specific JSON format. As the number of use cases increased and not everything travelling through SPQR pipelines was a perfect match for a JSON representation the message type was changed to an array of bytes.
+
+As it may be sufficient to have some meta data on each message, like ingestion time or creation time or any other attribute we actually cannot think of, the byte array was wrapped into a specific message type that can easily be extended: [StreamingDataMessage](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/message/StreamingDataMessage.java).
+
+Every implementation of [pipeline component](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline) must take care of the message content and convert it into a processable representation.
