@@ -42,4 +42,21 @@ The result should somehow like this:
 mnxfst@mnxfst-desktop:~/git/spqr/spqr-build$ 
 ```
 
+Now, everything is ready for deployment.
+
 # Deployment Instructions
+Next step is to deploy SPQR into its distribution folder located at: (please choose one that fits into your system layout)
+
+```bash
+mnxfst@mnxfst-desktop:/opt/transport/streaming/spqr
+```
+
+The folder shows these sub-folders:
+```bash
+mnxfst@mnxfst-desktop:/opt/transport/streaming/spqr$ ls -laptr
+total 16
+drwxrwxr-x 2 mnxfst mnxfst 4096 Apr  7 14:25 spqr-node/
+drwxrwxr-x 2 mnxfst mnxfst 4096 Apr  7 14:26 spqr-resman/
+```
+
+
