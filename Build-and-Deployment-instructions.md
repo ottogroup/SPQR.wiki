@@ -12,4 +12,4 @@ The script builds all necessary artifacts (see [pom.xml](https://github.com/otto
 /opt/transport/spqr/spqr-node
 /opt/transport/spqr/spqr-resman
 ```
-and copies all libraries, start/stop scripts and configuration files to their destination folders.
+and copies all libraries, start/stop scripts and configuration files to their destination folders. To change the destination folders, please edit the [build.sh](https://github.com/ottogroup/SPQR/build.sh) file.
