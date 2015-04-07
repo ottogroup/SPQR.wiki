@@ -43,3 +43,26 @@ public boolean shutdown() {
   return true;
 }
 ```
+
+# Data Generation
+Each source implementation requires the implementation of _java.lang.Runnable#run_ as it get's executed in its own thread to keep things asynchronously and in parallel.
+
+For the current case the implementation looks as follows:
+
+```
+public void run() {
+  Random rnd = null;
+  if(seed > 0)
+    rnd = new Random(seed);
+  else
+    rnd = new Random();
+		
+  int count = 0;
+  long s1 = System.currentTimeMillis();
+  while(running && maxNumGenerated != 0) {
+    count ++;
+    this.callback.onMessage(new StreamingDataMessage(this.content, System.currentTimeMillis())); 
+    maxNumGenerated--;
+  }
+}
+```
