@@ -1,5 +1,7 @@
 This tutorial will show you how to implement, annotated and deploy your own [delayed response operator component](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator). The snippets down below show how to write a simple content aggregator. You can find the [complete listing](https://github.com/ottogroup/SPQR/blob/master/spqr-operators/spqr-json/src/main/java/com/ottogroup/bi/spqr/operator/json/aggregator/JsonContentAggregator.java) in our repository.
 
+The 
+
 # The simple stuff
 Like all component implementations you are requested to provide getter and setter methods for accessing the component identifier and its type. Additionally, each operator must provide a getter for reading the total number of processed messages.
 
@@ -49,7 +51,7 @@ The shutdown method is invoked by the surrounding micro pipeline. Typically this
 
 When the shutdown method get triggered it must ensure that all consumed resources are freed and notified about the shutdown. 
 
-In the case of our content filter there are no resources to free and thus the _shutdown_ method looks as follows
+In the case of our content aggregator there are no resources to free and thus the _shutdown_ method looks as follows
 
 ```java
 public boolean shutdown() {
@@ -58,10 +60,7 @@ public boolean shutdown() {
 ```
 
 # Message processing
-The operator is invoked for each incoming message which must be evaluated against the configured expressions for specific paths. To fetch the content for given paths, a retrieval method is required.
-
-## Content retrieval
-In order to evaluate content against a pre-assigned expression, the content must be extracted from the JSON object representation. The following method will do the job:
+The operator is invoked for each incoming message which it extracts all values from that are referenced inside the previously provided configuration. To extract values it provides two methods:
 
 ```java
 protected String getTextFieldValue(final JsonNode jsonNode, final String[] fieldPath) {
@@ -73,43 +72,24 @@ protected String getTextFieldValue(final JsonNode jsonNode, final String[] field
   }	
   return contentNode.textValue();
 }
+
+protected long getNumericalFieldValue(final JsonNode jsonNode, final String[] fieldPath) {
+  int fieldAccessStep = 0;
+  JsonNode contentNode = jsonNode;
+  while(fieldAccessStep < fieldPath.length) {
+    contentNode = contentNode.get(fieldPath[fieldAccessStep]);
+    fieldAccessStep++;
+  }	
+  return contentNode.asLong();
+}
 ```
 
-## Content evaluation
-Each incoming message is handed over to _onMessage_ which evaluates the content against the previously provided pattern for all provided paths:
+Next to content extraction, the operator aggregates values for either a number of messages or a given timespan. To store values found so far, it holds a variable which serves as temporary storage:
 
 ```java
-public StreamingDataMessage[] onMessage(StreamingDataMessage message) {
-		
-  // increment number of messages processed so far 
-  this.totalNumOfMessages++; 
-		
-  // do nothing if either the event or the body is empty
-  if(message == null || message.getBody() == null || message.getBody().length < 1)
-    return EMPTY_MESSAGES_ARRAY;
-		
-  JsonNode jsonNode = null;
-  try {
-    jsonNode = jsonMapper.readTree(message.getBody());
-  } catch(IOException e) {
-    logger.error("Failed to read message body to json node. Ignoring message. Error: " + e.getMessage());
-  }
-		
-  // return null in case the message could not be parsed into 
-  // an object representation - the underlying processor does
-  // not forward any NULL messages
-  if(jsonNode == null)
-    return EMPTY_MESSAGES_ARRAY;
-
-  // step through fields considered to be relevant, extract values and apply filtering function
-  for(final JsonContentFilterFieldSetting fieldSettings : fields) {
-    // read value into string representation for further investigation
-    String value = getTextFieldValue(jsonNode, fieldSettings.getPath());
-		
-    if(!fieldSettings.getExpression().matcher(StringUtils.trim(value)).matches())
-      return EMPTY_MESSAGES_ARRAY;
-  }
-		
-  return new StreamingDataMessage[]{message};
+public class JsonContentAggregator implements DelayedResponseOperator {
+   /** result document - reset after specified duration */
+  private JsonContentAggregatorResult resultDocument = null;
+  ...  
 }
 ```
