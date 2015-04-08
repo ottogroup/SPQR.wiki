@@ -47,3 +47,31 @@ public boolean shutdown() {
   return true;
 }
 ```
+
+# Content evaluation
+## Content retrieval
+In order to evaluate content against a pre-assigned expression, the content must be extracted from the JSON object representation. The following methods will do the job:
+
+```java
+protected String getTextFieldValue(final JsonNode jsonNode, final String[] fieldPath) {
+  int fieldAccessStep = 0;
+  JsonNode contentNode = jsonNode;
+  while(fieldAccessStep < fieldPath.length) {
+    contentNode = contentNode.get(fieldPath[fieldAccessStep]);
+    fieldAccessStep++;
+  }	
+  return contentNode.textValue();
+}
+```
+
+```java
+protected long getNumericalFieldValue(final JsonNode jsonNode, final String[] fieldPath) {
+  int fieldAccessStep = 0;
+  JsonNode contentNode = jsonNode;
+  while(fieldAccessStep < fieldPath.length) {
+    contentNode = contentNode.get(fieldPath[fieldAccessStep]);
+    fieldAccessStep++;
+  }	
+  return contentNode.asLong();
+}
+```
