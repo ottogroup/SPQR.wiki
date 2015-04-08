@@ -9,7 +9,7 @@ Each component provides two lifecycle methods that are - according to their name
 ## initialize(Properties)
 The initialize method does .. what it's name says: it may be used to initialize the component instance. It receives all key/value pairs provided to the component configuration which lives inside a pipeline definition. In this case, we parse a value from the properties that set the number of values to generate. Additionally, the caller may provide an optional seed applied to the random number generator.
 
-```
+```java
 public void initialize(Properties properties) throws RequiredInputMissingException, 
    ComponentInitializationFailedException {
 
@@ -75,7 +75,7 @@ When the shutdown method get triggered it must ensure that all consumed resource
 
 In the case of our kafka emitter, the shutdown method looks like this:
 
-```
+```java
 public boolean shutdown() {
   if(this.kafkaProducer != null) {
     try {
@@ -91,7 +91,7 @@ public boolean shutdown() {
 # Data Export
 Each emitter is executed within a [surrounding thread](https://github.com/ottogroup/SPQR/wiki/Emitter-Runtime-Environment) which hands over incoming messages via [_Emitter#onMessage(StreamingDataMessage)_](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/emitter/Emitter.java):
 
-```
+```java
 public boolean onMessage(StreamingDataMessage message) {
   if(message != null && message.getBody() != null && message.getBody().length > 0) {
     this.kafkaProducer.send(new KeyedMessage<byte[], byte[]>(this.topicId, message.getBody()));
