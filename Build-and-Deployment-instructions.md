@@ -3,13 +3,9 @@ To build and deploy the SPQR components, please execute the build script provide
 
 ```bash
 cd git/spqr
-./build.sh
+./build.sh /home/mnxfst/git/spqr/ /opt/transport/streaming/spqr/
 ```
 
-The script builds all necessary artifacts (see [pom.xml](https://github.com/ottogroup/SPQR/blob/master/spqr-build/pom.xml) for more information), creates the required folders at 
+The script asks for the SPQR source folder as well as the selected destination folder. It builds all necessary artifacts and deploys the required nodes into the destination folder.
 
-```bash
-/opt/transport/spqr/spqr-node
-/opt/transport/spqr/spqr-resman
-```
-and copies all libraries, start/stop scripts and configuration files to their destination folders. To change the destination folders, please edit the [build.sh](https://github.com/ottogroup/SPQR/blob/master/build.sh) file.
+For more detailed/technical information, please check the [build.sh](https://github.com/ottogroup/SPQR/blob/master/build.sh) file.
