@@ -93,3 +93,101 @@ public class JsonContentAggregator implements DelayedResponseOperator {
   ...  
 }
 ```
+
+For each message, the _onMessage_ method is invoked. It reads out values for all configured paths and creates aggregates according to its configuration. The result is temporarily stored in the result document shown above.
+
+For all string values, the aggregator simply counts the occurrences, for integer values, it sums values and identifies min. and max. values over a given timespan (or number of messages). 
+
+The implementation looks as follows:
+
+```java
+public void onMessage(StreamingDataMessage message) {		
+  this.messageCount++;
+  this.messagesSinceLastResult++;
+		
+  // do nothing if either the event or the body is empty
+  if(message == null || message.getBody() == null || message.getBody().length < 1)
+    return;
+		
+  JsonNode jsonNode = null;
+  try {
+    jsonNode = jsonMapper.readTree(message.getBody());
+  } catch(IOException e) {
+    logger.error("Failed to read message body to json node. Ignoring message. Error: " + e.getMessage());
+  }
+		
+  // return null in case the message could not be parsed into 
+  // an object representation - the underlying processor does
+  // not forward any NULL messages
+  if(jsonNode == null)
+    return;
+		
+  // initialize the result document if not already done
+  if(this.resultDocument == null)
+    this.resultDocument = new JsonContentAggregatorResult(this.pipelineId, this.documentType);
+	
+  Map<String, Object> rawData = new HashMap<>();
+  // step through fields considered to be relevant, extract values and apply aggregation function
+  for(final JsonContentAggregatorFieldSetting fieldSettings : fields) {
+    // switch between string and numerical field values
+    // string values may be counted only
+    // numerical field values must be summed, min and max computed AND counted 
+	
+    // string values may be counted only
+    if(fieldSettings.getValueType() == JsonContentType.STRING) {
+      try {
+        // read value into string representation and add it to raw data dump
+	String value = getTextFieldValue(jsonNode, fieldSettings.getPath());
+	if(storeForwardRawData)
+	  rawData.put(fieldSettings.getField(), value);
+					
+	// count occurrences of value
+	try {
+	  this.resultDocument.incAggregatedValue(fieldSettings.getField(), value, 1);
+	} catch (RequiredInputMissingException e) {
+	  logger.error("Field '"+fieldSettings.getField()+"' not found in event. Ignoring value. Error: " +e.getMessage());
+        }
+      } catch(Exception e) {
+      }
+    } else if(fieldSettings.getValueType() == JsonContentType.NUMERICAL) {			
+      try {
+        // read value into numerical representation and add it to raw data map
+	long value = getNumericalFieldValue(jsonNode, fieldSettings.getPath());
+	if(storeForwardRawData)
+	  rawData.put(fieldSettings.getField(), value);
+			
+	// compute min, max and sum and add these values to result document
+	try {
+	  this.resultDocument.evalMinAggregatedValue(fieldSettings.getField(), "min", value);
+	  this.resultDocument.evalMaxAggregatedValue(fieldSettings.getField(), "max", value);
+	  this.resultDocument.incAggregatedValue(fieldSettings.getField(), "sum", value);
+	} catch(RequiredInputMissingException e) {
+	  logger.error("Field '"+fieldSettings.getField()+"' not found in event. Ignoring value. Error: " +e.getMessage());
+	}				
+      } catch(Exception e) {
+      }
+    }			
+  }
+	
+  // add raw data to document
+  if(storeForwardRawData)
+    this.resultDocument.addRawData(rawData);
+}
+```
+
+Compared to [direct response operators](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator) these operators do not return any value but values are requested by the surrounding [runtime environment](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator-Runtime-Environment). The request interval depends on the selected wait strategy and its configuration, eg. after _n_ messages or _x_ seconds. Therefore the implementation provides and access method to its aggregated content:
+
+```java
+public StreamingDataMessage[] getResult() {
+  this.messagesSinceLastResult = 0;		
+  StreamingDataMessage message = null;
+  try {			
+    message = new StreamingDataMessage(
+        jsonMapper.writeValueAsBytes(this.resultDocument), System.currentTimeMillis());
+  } catch (JsonProcessingException e) {
+    logger.error("Failed to convert result document into JSON");
+  }
+  this.resultDocument = new JsonContentAggregatorResult(this.pipelineId, this.documentType);
+  return new StreamingDataMessage[]{message};
+}
+```
