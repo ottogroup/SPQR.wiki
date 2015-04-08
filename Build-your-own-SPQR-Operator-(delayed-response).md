@@ -9,28 +9,37 @@ Each component provides two lifecycle methods that are - according to their name
 ## initialize(Properties)
 The initialize method does .. what it's name says: it may be used to initialize the component instance. It receives all key/value pairs provided to the component configuration which lives inside a pipeline definition. 
 
-In this case we retrieve the paths and expressions to apply on the message content:
+In this case we retrieve the paths to aggregate content from:
 
 ```java
-public void initialize(Properties properties) throws RequiredInputMissingException, 
-     ComponentInitializationFailedException {
+public void initialize(Properties properties) throws RequiredInputMissingException,
+    ComponentInitializationFailedException {
 		
+  /////////////////////////////////////////////////////////////////////////////////////
+  // assign and validate properties
+  if(StringUtils.isBlank(this.id))
+    throw new RequiredInputMissingException("Missing required component identifier");
+		
+  this.pipelineId = StringUtils.trim(properties.getProperty(CFG_PIPELINE_ID));		
+  this.documentType = StringUtils.trim(properties.getProperty(CFG_DOCUMENT_TYPE));
+  if(StringUtils.equalsIgnoreCase(properties.getProperty(CFG_FORWARD_RAW_DATA), "false"))
+    this.storeForwardRawData = false;
+	
   for(int i = 1; i < Integer.MAX_VALUE; i++) {
-    String expression = properties.getProperty(CFG_FIELD_PREFIX + i + ".expression");
-    if(StringUtils.isBlank(expression))
+    String name = properties.getProperty(CFG_FIELD_PREFIX + i + ".name");
+    if(StringUtils.isBlank(name))
       break;
-			
     String path = properties.getProperty(CFG_FIELD_PREFIX + i + ".path");
     String valueType = properties.getProperty(CFG_FIELD_PREFIX + i + ".type");
-			
-    this.fields.add(new JsonContentFilterFieldSetting(
-        path.split("\\."), expression, 
-        StringUtils.equalsIgnoreCase("STRING", valueType) ? 
-            JsonContentType.STRING : JsonContentType.NUMERICAL));
+    this.fields.add(new JsonContentAggregatorFieldSetting(
+      name, path.split("\\."), 
+      StringUtils.equalsIgnoreCase("STRING", valueType) ? 
+           JsonContentType.STRING : JsonContentType.NUMERICAL));
   }
+  /////////////////////////////////////////////////////////////////////////////////////
 		
   if(logger.isDebugEnabled())
-    logger.debug("json content filter [id="+id+"] initialized");		
+    logger.debug("json content aggregator [id="+id+"] initialized");
 }
 ```
 
