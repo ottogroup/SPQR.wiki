@@ -5,6 +5,8 @@ The
 # The simple stuff
 Like all component implementations you are requested to provide getter and setter methods for accessing the component identifier and its type. Additionally, each operator must provide a getter for reading the total number of processed messages.
 
+The delayed response operator adds another method which returns the number of messages processed since the last result retrieval. This value is required by wait strategies based upon message count.
+
 # Lifecycle
 Each component provides two lifecycle methods that are - according to their name - invoked on component _initialization_ and during its _shutdown_. 
 
