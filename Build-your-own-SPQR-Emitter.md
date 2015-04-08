@@ -89,7 +89,7 @@ public boolean shutdown() {
 ```
 
 # Data Export
-Each emitter is executed within a [surrounding thread](https://github.com/ottogroup/SPQR/wiki/Emitter-Runtime-Environment) which hands over incoming messages via _Emitter#onMessage(StreamingDataMessage)_:
+Each emitter is executed within a [surrounding thread](https://github.com/ottogroup/SPQR/wiki/Emitter-Runtime-Environment) which hands over incoming messages via [_Emitter#onMessage(StreamingDataMessage)_](https://github.com/ottogroup/SPQR/blob/master/spqr-base/src/main/java/com/ottogroup/bi/spqr/pipeline/component/emitter/Emitter.java):
 
 ```
 public boolean onMessage(StreamingDataMessage message) {
