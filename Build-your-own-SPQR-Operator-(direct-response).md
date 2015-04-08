@@ -48,9 +48,11 @@ public boolean shutdown() {
 }
 ```
 
-# Content evaluation
+# Message processing
+The operator is invoked for each incoming message which must be evaluated against the configured expressions for specific paths. To fetch the content for given paths, a retrieval method is required.
+
 ## Content retrieval
-In order to evaluate content against a pre-assigned expression, the content must be extracted from the JSON object representation. The following methods will do the job:
+In order to evaluate content against a pre-assigned expression, the content must be extracted from the JSON object representation. The following method will do the job:
 
 ```java
 protected String getTextFieldValue(final JsonNode jsonNode, final String[] fieldPath) {
@@ -64,14 +66,41 @@ protected String getTextFieldValue(final JsonNode jsonNode, final String[] field
 }
 ```
 
+## Content evaluation
+Each incoming message is handed over to _onMessage_ which evaluates the content against the previously provided pattern for all provided paths:
+
 ```java
-protected long getNumericalFieldValue(final JsonNode jsonNode, final String[] fieldPath) {
-  int fieldAccessStep = 0;
-  JsonNode contentNode = jsonNode;
-  while(fieldAccessStep < fieldPath.length) {
-    contentNode = contentNode.get(fieldPath[fieldAccessStep]);
-    fieldAccessStep++;
-  }	
-  return contentNode.asLong();
+public StreamingDataMessage[] onMessage(StreamingDataMessage message) {
+		
+  // increment number of messages processed so far 
+  this.totalNumOfMessages++; 
+		
+  // do nothing if either the event or the body is empty
+  if(message == null || message.getBody() == null || message.getBody().length < 1)
+    return EMPTY_MESSAGES_ARRAY;
+		
+  JsonNode jsonNode = null;
+  try {
+    jsonNode = jsonMapper.readTree(message.getBody());
+  } catch(IOException e) {
+    logger.error("Failed to read message body to json node. Ignoring message. Error: " + e.getMessage());
+  }
+		
+  // return null in case the message could not be parsed into 
+  // an object representation - the underlying processor does
+  // not forward any NULL messages
+  if(jsonNode == null)
+    return EMPTY_MESSAGES_ARRAY;
+
+  // step through fields considered to be relevant, extract values and apply filtering function
+  for(final JsonContentFilterFieldSetting fieldSettings : fields) {
+    // read value into string representation for further investigation
+    String value = getTextFieldValue(jsonNode, fieldSettings.getPath());
+		
+    if(!fieldSettings.getExpression().matcher(StringUtils.trim(value)).matches())
+      return EMPTY_MESSAGES_ARRAY;
+  }
+		
+  return new StreamingDataMessage[]{message};
 }
 ```
