@@ -7,3 +7,11 @@ The first one handles all computation jobs executed from within previously insta
 This wiki page focuses on the resource manager and its internals. 
 
 ## Duties & Responsibilities
+Inside the SPQR context the resource manager is responsible for managing all available resources to ensure an appropriate task/pipeline assignment. 
+
+### Processing Node Registration
+
+
+### Resource Monitoring
+
+### Pipeline Distribution
