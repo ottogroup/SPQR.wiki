@@ -16,6 +16,8 @@ For each registered processing node the resource manager sets up a tracking inst
 
 #### Node Registration API
 
+#### Node Supervision 
+
 ### Resource Monitoring
 
 ### Pipeline Distribution
