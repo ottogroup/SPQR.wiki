@@ -15,6 +15,7 @@ A SPQR cluster forms itself through active registration where each new [processi
 For each registered processing node the resource manager sets up a tracking instance to supervise the node, its resources and health state. 
 
 #### Node Registration API
+To support active node registration the resource manager provides a corresponding REST API.
 
 #### Node Supervision 
 
