@@ -10,7 +10,7 @@ This wiki page focuses on the resource manager and its internals.
 Inside the SPQR context the resource manager is responsible for managing all available resources to ensure an appropriate task/pipeline assignment. 
 
 ### Processing Node Registration
-
+A SPQR cluster forms itself through active registration where each new processing node notifies the resource manager that it wishes to be added to the cluster it controls.
 
 ### Resource Monitoring
 
