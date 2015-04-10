@@ -12,7 +12,7 @@ Inside the SPQR context the resource manager is responsible for managing all ava
 ### Processing Node Registration
 A SPQR cluster forms itself through active registration where each new [processing node](Processing Node) notifies the resource manager that it wishes to be added to the cluster it supervises.
 
-
+The resource manager provides a REST API to handle registration requests. 
 
 ### Resource Monitoring
 
