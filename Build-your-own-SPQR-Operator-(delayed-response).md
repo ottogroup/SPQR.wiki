@@ -177,7 +177,7 @@ public void onMessage(StreamingDataMessage message) {
 }
 ```
 
-Compared to [direct response operators](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator) these operators do not return any value but values are requested by the surrounding [runtime environment](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator-Runtime-Environment). The request interval depends on the selected wait strategy and its configuration, eg. after _n_ messages or _x_ seconds. Therefore the implementation provides and access method to its aggregated content:
+Compared to [direct response operators](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator) these operators do not return any value but values are requested by the surrounding [runtime environment](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator-Runtime-Environment). The request interval depends on the selected wait strategy and its configuration, eg. after _n_ messages or _x_ seconds. Therefore the implementation provides an access method to its aggregated content:
 
 ```java
 public StreamingDataMessage[] getResult() {
