@@ -1,4 +1,4 @@
-This tutorial will show you how to implement, annotated and deploy your own [delayed response operator component](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator). The snippets down below show how to write a simple content aggregator. You can find the [complete listing](https://github.com/ottogroup/SPQR/blob/master/spqr-operators/spqr-json/src/main/java/com/ottogroup/bi/spqr/operator/json/aggregator/JsonContentAggregator.java) in our repository.
+This tutorial will show you how to implement, annotate and deploy your own [delayed response operator component](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator). The snippets down below show how to write a simple content aggregator. You can find the [complete listing](https://github.com/ottogroup/SPQR/blob/master/spqr-operators/spqr-json/src/main/java/com/ottogroup/bi/spqr/operator/json/aggregator/JsonContentAggregator.java) in our repository.
 
 The 
 
