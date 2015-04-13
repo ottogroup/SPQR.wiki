@@ -62,7 +62,7 @@ public boolean shutdown() {
 ```
 
 # Message processing
-The operator is invoked for each incoming message which it extracts all values from that are referenced inside the previously provided configuration. To extract values it provides two methods:
+The operator is invoked for each incoming message, from which it extracts all values, that are referenced inside the previously provided configuration. To extract values it provides two methods:
 
 ```java
 protected String getTextFieldValue(final JsonNode jsonNode, final String[] fieldPath) {
