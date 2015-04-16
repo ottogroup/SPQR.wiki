@@ -1,1 +1,1 @@
-.
+The SPQR framework may be operated in two different modes: cluster or standalone. Whereas the [cluster](https://github.com/ottogroup/SPQR/wiki/Cluster-Runtime-Mode) requires a full environment ([transportation layer](https://github.com/ottogroup/SPQR/wiki/Transportation-Layer), [resource manager](https://github.com/ottogroup/SPQR/wiki/Resource-Manager), multiple (1..n) [processing nodes](https://github.com/ottogroup/SPQR/wiki/Processing-Node))
