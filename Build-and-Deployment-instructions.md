@@ -11,7 +11,9 @@ The script asks for the SPQR source folder as well as the selected destination f
 
 For more detailed/technical information, please check the [build.sh](https://github.com/ottogroup/SPQR/blob/master/build.sh) file.
 
-# Runtime MOdes
+# Runtime Modes
 The framework supports two different modes: the [local/standalone](https://github.com/ottogroup/SPQR/wiki/Standalone-Runtime-Mode) and the [cluster](https://github.com/ottogroup/SPQR/wiki/Cluster-Runtime-Mode) mode.
 
 The standalone or local mode allows to operate a [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node) without the need to register it with a [(remote) resource manager](https://github.com/ottogroup/SPQR/wiki/Resource%20Manager). This mode is intended for running very isolated and non-distributable [pipelines](https://github.com/ottogroup/SPQR/wiki/Pipelines). It may also be used for local testing and framework evaluation.
+
+The cluster mode requires a _full blown_ environment and is intended for large and distributed setups.
