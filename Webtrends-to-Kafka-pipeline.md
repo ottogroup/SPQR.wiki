@@ -2,7 +2,7 @@ This tutorial shows how to set up a very basic pipeline which simply reads conte
 
 To learn more about the configuration format, please read the [associated documentation](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline-Configuration) on that topic.
 
-We assume that you have a standalone processing node up and running. If not, see 
+We assume that you have a standalone processing node up and running. If not, see the [build and deployment instruction](https://github.com/ottogroup/SPQR/wiki/Build%20and%20Deployment%20instructions) for guidance.
 
 ## General settings
 The pipeline set up in this use case is named _webtrends-to-kafka_.
