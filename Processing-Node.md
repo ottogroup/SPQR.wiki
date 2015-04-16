@@ -6,4 +6,10 @@ The first one handles all computation jobs executed from within previously insta
 
 This wiki page focuses on the processing node and its internals. 
 
+## Operation Mode
+The processing node supports two different operation modes:
+
+* [cluster mode](https://github.com/ottogroup/SPQR/wiki/Cluster-Runtime-Mode)
+* [local/standalone mode](https://github.com/ottogroup/SPQR/wiki/Standalone-Runtime-Mode)
+
 ## Duties & Responsibilities
