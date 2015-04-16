@@ -18,6 +18,15 @@ As the processing node comes with a set of pre-installed components, all you hav
 http://localhost:8080/pipelines
 ```
 
+The response should look like this:
+
+```
+{
+  state: "OK"
+  msg: ""
+  pid: "webtrends-to-kafka"
+}
+```
 
 ## Configuration
 ```json
