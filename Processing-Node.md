@@ -12,4 +12,6 @@ The processing node supports two different operation modes:
 * [cluster mode](https://github.com/ottogroup/SPQR/wiki/Cluster-Runtime-Mode)
 * [local/standalone mode](https://github.com/ottogroup/SPQR/wiki/Standalone-Runtime-Mode)
 
+The latter allows to set up a single node environment eg. for testing or single pipeline deployments. The former lets the node register itself with a clustered environment and receives all deployments from the resource manager.
+
 ## Duties & Responsibilities
