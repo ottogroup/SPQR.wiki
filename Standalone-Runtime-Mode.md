@@ -24,3 +24,10 @@ If the processing node is executed the log should state somewhere a hint on the 
 ```
 2015-04-16 14:11:31 INFO  SPQRNodeServer:89 - resource manager [mode=LOCAL]
 ```
+
+# Submitting Pipeline Configuration
+To submit [pipelines](https://github.com/ottogroup/SPQR/wiki/Pipelines) to a standalone processing node the same URLs may be used compared to clustered environment where requests are typically send towards the resource manager:
+
+```http
+http://
+```
