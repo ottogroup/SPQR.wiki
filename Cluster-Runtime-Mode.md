@@ -15,3 +15,4 @@ resourceManager:
   port: 9090    
 ```
 
+Running
