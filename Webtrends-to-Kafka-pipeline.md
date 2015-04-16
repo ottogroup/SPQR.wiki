@@ -1,15 +1,17 @@
-This tutorial shows how to set up a very basic pipeline which simply reads content from a source and copies it into a destination (here: from webtrends socket to kafka topic). To learn more about the configuration format, please read the [associated documentation]() on that topic.
+This tutorial shows how to set up a very basic pipeline which simply reads content from a source and copies it into a destination (here: from webtrends socket to kafka topic). To learn more about the configuration format, please read the [associated documentation](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline-Configuration) on that topic.
 
 ## General settings
-
+The pipeline set up in this use case is named _webtrends-to-kafka_.
 
 ## Queues
+As this pipeline serves as bridge between a source and a sink it has only two components configured which need one queue to exchange data. The queue used in this case is named _webtrends-content_ according to its contents.
 
 ## Components
+The pipeline configures two components: a [source](https://github.com/ottogroup/SPQR/wiki/Source) and an [emitter](https://github.com/ottogroup/SPQR/wiki/Emitter). The source component establishes a connection with the [Webtrends](https://www.webtrends.com) streaming api using the [spqr-webtrends](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-webtrends) operator. All data is handed over to the [Kafka](http://kafka.apache.org) emitter which exports the contents using the (spqr-kafka)[https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-kafka] emitter.
 
 ```json
 {
-  "id" : "webtrends-json-kafka",
+  "id" : "webtrends-to-kafka",
   "queues" : [ {
     "id" : "webtrends-content",
     "queueSettings" : null
