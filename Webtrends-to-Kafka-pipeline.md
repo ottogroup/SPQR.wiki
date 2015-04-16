@@ -1,3 +1,12 @@
+This tutorial shows how to set up a very basic pipeline which simply reads content from a source and copies it into a destination (here: from webtrends socket to kafka topic).
+
+## General settings
+The first 
+
+## Queues
+
+## Components
+
 ```json
 {
   "id" : "webtrends-json-kafka",
