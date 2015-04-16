@@ -1,3 +1,21 @@
-The SPQR framework may be operated in two different modes: cluster or standalone. Whereas the [cluster](https://github.com/ottogroup/SPQR/wiki/Cluster-Runtime-Mode) requires a full environment ([transportation layer](https://github.com/ottogroup/SPQR/wiki/Transportation-Layer), [resource manager](https://github.com/ottogroup/SPQR/wiki/Resource-Manager), multiple (1..n) [processing nodes](https://github.com/ottogroup/SPQR/wiki/Processing-Node)), the standalone mode allows to run only a single [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node).
+The SPQR framework may be operated in two different modes: cluster or standalone. Whereas the [cluster](https://github.com/ottogroup/SPQR/wiki/Cluster-Runtime-Mode) requires a full environment ([transportation layer](https://github.com/ottogroup/SPQR/wiki/Transportation-Layer), [resource manager](https://github.com/ottogroup/SPQR/wiki/Resource-Manager), multiple (1..n) [processing nodes](https://github.com/ottogroup/SPQR/wiki/Processing-Node)), the standalone mode supports to run only a single [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node).
 
 In contrast to a clustered setup the user has to ensure the uniqueness of pipeline identifiers. Everything else is transparent compared to clustered environments. Thus the standalone mode is suited best for very small setups, isolated setups and testing.
+
+To operate a [processing node]() in standalone or local mode, the configuration must modified accordingly:
+
+(remote resource manager)
+```yaml
+resourceManager:
+  mode: REMOTE
+  protocol: "http"
+  host: "localhost"
+  port: 9090    
+```
+
+(local/standalone)
+```yaml
+resourceManager:
+  mode: LOCAL
+```
+  
