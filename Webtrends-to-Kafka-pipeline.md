@@ -1,4 +1,4 @@
-This tutorial shows how to set up a very basic pipeline which simply reads content from a source and copies it into a destination (here: from webtrends socket to kafka topic).
+This tutorial shows how to set up a very basic pipeline which simply reads content from a source and copies it into a destination (here: from webtrends socket to kafka topic). To learn more about the configuration format, please read the [associated documentation]() on that topic.
 
 ## General settings
 
