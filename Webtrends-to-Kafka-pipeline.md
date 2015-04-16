@@ -18,7 +18,7 @@ As the processing node comes with a set of pre-installed components, all you hav
 http://localhost:8080/pipelines
 ```
 
-The response should look like this:
+The response should look like the following and the Kafka topic should receive incoming data:
 
 ```
 {
