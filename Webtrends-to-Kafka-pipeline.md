@@ -7,7 +7,7 @@ The pipeline set up in this use case is named _webtrends-to-kafka_.
 As this pipeline serves as bridge between a source and a sink it has only two components configured which need one queue to exchange data. The queue used in this case is named _webtrends-content_ according to its contents.
 
 ## Components
-The pipeline configures two components: a [source](https://github.com/ottogroup/SPQR/wiki/Source) and an [emitter](https://github.com/ottogroup/SPQR/wiki/Emitter). The source component establishes a connection with the [Webtrends](https://www.webtrends.com) streaming api using the [spqr-webtrends](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-webtrends) operator. All data is handed over to the [Kafka](http://kafka.apache.org) emitter which exports the contents using the (spqr-kafka)[https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-kafka] emitter.
+The pipeline configures two components: a [source](https://github.com/ottogroup/SPQR/wiki/Source) and an [emitter](https://github.com/ottogroup/SPQR/wiki/Emitter). The source component establishes a connection with the [Webtrends](https://www.webtrends.com) streaming api using the [spqr-webtrends](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-webtrends) operator. All data is handed over to the [Kafka](http://kafka.apache.org) emitter which exports the contents using the [spqr-kafka](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-kafka) emitter.
 
 ```json
 {
