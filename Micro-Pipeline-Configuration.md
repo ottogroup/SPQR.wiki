@@ -1,0 +1,1 @@
+The configuration of a pipeline is split into three different parts: general settings, queue configuration and component settings. The first part contains general information about the pipeline - actually it simply states the identifier. The queue configuration lists all queues available for pipeline-internal data exchange
