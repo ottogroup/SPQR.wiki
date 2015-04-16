@@ -18,4 +18,10 @@ resourceManager:
 resourceManager:
   mode: LOCAL
 ```
-  
+ 
+If the processing node is executed the log should state somewhere a hint on the selected mode:
+
+```
+2015-04-16 14:11:31 INFO  SPQRNodeServer:69 - pipeline manager initialized [threads=0, repo=/opt/transport/spqr/spqr-node/repo/]
+2015-04-16 14:11:31 INFO  SPQRNodeServer:89 - resource manager [mode=LOCAL]
+```
