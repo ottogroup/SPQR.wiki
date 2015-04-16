@@ -1,4 +1,8 @@
-This tutorial shows how to set up a very basic pipeline which simply reads content from a source and copies it into a destination (here: from webtrends socket to kafka topic). To learn more about the configuration format, please read the [associated documentation](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline-Configuration) on that topic.
+This tutorial shows how to set up a very basic pipeline which simply reads content from a source and copies it into a destination (here: from webtrends socket to kafka topic). 
+
+To learn more about the configuration format, please read the [associated documentation](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline-Configuration) on that topic.
+
+We assume that you have a standalone processing node up and running. If not, see 
 
 ## General settings
 The pipeline set up in this use case is named _webtrends-to-kafka_.
