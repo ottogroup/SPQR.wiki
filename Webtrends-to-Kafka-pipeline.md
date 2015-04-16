@@ -9,6 +9,17 @@ As this pipeline serves as bridge between a source and a sink it has only two co
 ## Components
 The pipeline configures two components: a [source](https://github.com/ottogroup/SPQR/wiki/Source) and an [emitter](https://github.com/ottogroup/SPQR/wiki/Emitter). The source component establishes a connection with the [Webtrends](https://www.webtrends.com) streaming api using the [spqr-webtrends](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-webtrends) operator. All data is handed over to the [Kafka](http://kafka.apache.org) emitter which exports the contents using the [spqr-kafka](https://github.com/ottogroup/SPQR/tree/master/spqr-operators/spqr-kafka) emitter.
 
+## Deployment
+To put the pipeline to life, we assume that you have a Kafka instance available somewhere and that a [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node) is running in [standalone mode](https://github.com/ottogroup/SPQR/wiki/Standalone-Runtime-Mode) (to keep things simple). 
+
+As the processing node comes with a set of pre-installed components, all you have to do, is POST the configuration shown below to:
+
+```
+http://localhost:8080/pipelines
+```
+
+
+## Configuration
 ```json
 {
   "id" : "webtrends-to-kafka",
