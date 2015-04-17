@@ -1,3 +1,4 @@
+```json
 {
   "id" : "twitter-to-kafka",
   "queues" : [ {
@@ -35,3 +36,4 @@
     "toQueue" : ""
   } ]
 }
+```
