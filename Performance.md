@@ -12,7 +12,11 @@ As the [default queue implementation](https://github.com/ottogroup/SPQR/blob/mas
 * using the temporary folder on disk (SATA)
 * using a ramdisk
 
-All times provided as milliseconds
+All times provided as milliseconds. The setup this test was executed in is specified as follows:
+
+* Intel i7-2600k
+* 14GB RAM
+* Hitachi HDS 72202 ALA330
 
 Setup|Messages|Duration (all)|Duration (single, avg)|Duration (single, min)|Duration (single, max)
 ---|---|---|---|---|---
