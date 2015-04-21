@@ -1,6 +1,6 @@
-When creating SPQR, we tried to ease the use of it as much as possible, especially when it comes to the implementation of new [components](https://github.com/ottogroup/SPQR/wiki/SPQR-component-annotation). The clear focus for developers extending the framework should lie on how to process incoming messages instead of writing glue code.
+When creating SPQR the focus was clearly set on its ease of use. Next to pipeline instantiation this was a special issue when designing and implementing new framework [components](https://github.com/ottogroup/SPQR/wiki/SPQR-component-annotation). Developers should be enabled to create new pipeline components as fast as possible without the need to write too much of glue code.
 
-Therefore SPQR provides a _runtime environment_ for each component type known to the framework: 
+Therefore SPQR was provided _runtime environment_ for each component type abstracting away lots of functionality like message retrieval and sending or communicating with a surrounding [micro pipeline](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline).
 
 * source runtime environment
 * operator runtime environment
