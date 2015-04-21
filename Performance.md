@@ -18,6 +18,8 @@ All times provided as milliseconds. The setup this test was executed in is speci
 * 14GB RAM
 * Hitachi HDS 72202 ALA330
 
+* the message contained an empty string
+
 Setup|Messages|Duration (all)|Duration (single, avg)|Duration (single, min)|Duration (single, max)
 ---|---|---|---|---|---
 Temp|10.000.000|1269|0|0|9
