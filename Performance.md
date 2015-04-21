@@ -17,7 +17,6 @@ All times provided as milliseconds. The setup this test was executed in is speci
 * Intel i7-2600k
 * 14GB RAM
 * Hitachi HDS 72202 ALA330
-
 * the message contained an empty string
 
 Setup|Messages|Duration (all)|Duration (single, avg)|Duration (single, min)|Duration (single, max)
