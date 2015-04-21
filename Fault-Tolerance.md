@@ -1,3 +1,5 @@
 As when it comes to data streams fault tolerance becomes more important aspect since lost messages or unprocessed messages may be lost or cause significant trouble. 
 
 The processing elements of the SPQR framework ([micro pipelines](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline), [components](https://github.com/ottogroup/SPQR/wiki/SPQR-component-annotation), ...) do not provide any special features which support fault tolerance. But as the framework (internally) relies on [Apache Kafka](http://kafka.apache.org) to exchange data between [micro pipelines](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline), all fault tolerance features provided through Kafka are implicitly available to SPQR.
+
+If for any setup a different communication layer is selected (by providing appropriate [source](https://github.com/ottogroup/SPQR/wiki/Source) and [emitter](https://github.com/ottogroup/SPQR/wiki/Emitter) components) logically different fault tolerance features are valid.
