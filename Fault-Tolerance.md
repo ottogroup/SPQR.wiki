@@ -8,3 +8,7 @@ When a messages enters a pipeline and thus leaves the boundaries of the underlyi
 
 * enable message commits on Kafka and ensure that incoming messages are committed when they leave the micro pipeline - bit tricky to solve, especially when [delayed response operators](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator) are deployed and at-most-once delivery may be spolied
 * internal queues used for passing data between components are based on the [OpenHFT Chronicle queue](https://github.com/OpenHFT/Chronicle-Queue) library which persists its contents to disk - replay is possible even on internal queue layer (work in progress!!)
+
+If a node fails for any reason and there is one that executes the same pipeline specification (and uses the same client identifier for connecting with Kafka), it naturally takes over all traffic previously handled by the failed node, due to the nature of Kafka and its client implementation.
+
+If a pipeline fails on an arbitrary node, it may be restarted and keep on working where it was interrupted by simply resetting the chronicle offset (work in progress!!)
