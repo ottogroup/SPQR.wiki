@@ -20,8 +20,8 @@ All times provided as milliseconds. The setup this test was executed in is speci
 
 Setup|Messages|Duration (all)|Duration (single, avg)|Duration (single, min)|Duration (single, max)
 ---|---|---|---|---|---
-Temp|10.000.000|1269|0|9|0
-Ram|10.000.000|1081|0|5|0
+Temp|10.000.000|1269|0|0|9
+Ram|10.000.000|1081|0|0|5
 
 The test case can be found at [MicroPipelineTest#test\_performance1()](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/test/java/com/ottogroup/bi/spqr/pipeline/MicroPipelineTest.java)
 
