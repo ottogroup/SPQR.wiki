@@ -1,1 +1,6 @@
-..
+The _DelayedResponseOperatorWaitStrategy_ interface must be implemented by all classes that contribute a new wait strategy for awaiting output from [delayed response oeprators](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator). It gets notified for each incoming message and must signal the assigned _DelayedResponseCollector_ to retrieve the contents from the operator.
+
+To get more in-depth insight please take a look at both existing implementations included in the framework distribution:
+
+* _[MessageCountResponseWaitStrategy](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/component/operator/MessageCountResponseWaitStrategy.java)_ (messages get released after a configured number of processed items)
+* _[TimerBasedResponseWaitStrategy](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/component/operator/TimerBasedResponseWaitStrategy.java)_ (messages get released after a configured duration)
