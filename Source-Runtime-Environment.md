@@ -5,7 +5,7 @@ Therefore it does not provide a loop where it listens for incoming messages but 
 On an incoming message the attached source forwards the item to the callback 
 
 ```java
-com.ottogroup.bi.spqr.pipeline.component.source.IncomingMessageCallback#onMessage(com.ottogroup.bi.spqr.pipeline.message.StreamingDataMessage)
+IncomingMessageCallback#onMessage(StreamingDataMessage)
 ```
 
 which in turn simply inserts it into the assigned queue.
