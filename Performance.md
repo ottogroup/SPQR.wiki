@@ -1,16 +1,19 @@
 Although performance numbers should always be taken with a pinch of salt, this page collects some of our findings.
 
-* Source-to-Emitter
+# Source-to-Emitter
 One of the very first test cases on this topic tries to measure the message throughput for a very simple pipeline set up: read messages from a random event generator and pass it on to an emitter.
 
-For this test case the event generator produces a fixed number of items. The emitter receives a [count-down latch](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/CountDownLatch.html) which is decremented for each incoming item. 
+For this test case the event generator produces a fixed number of items (10.000.000). The emitter receives a [count-down latch](http://docs.oracle.com/javase/7/docs/api/java/util/concurrent/CountDownLatch.html) which is decremented for each incoming item. 
 
-When the count-down latch reaches zero, the time is measured between pipeline execution and latch release.
+When the count-down latch reaches zero, the time is measured between pipeline execution and latch release. 
 
 As the [default queue implementation](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/test/java/com/ottogroup/bi/spqr/pipeline/MicroPipelineTest.java) is based on the [OpenHFT Chronicle Queue](https://github.com/OpenHFT/Chronicle-Queue), all contents are written to disk. Therefore the test case was carried out with two different setups:
 
 * using the temporary folder on disk (SATA)
 * using a ramdisk
+
+Setup|Messages|Duration (all)|Duration (single, avg)|Duration (single, min)|Duration (single, max)
+---|---|---|---|---|---
 
 The test case can be found at [MicroPipelineTest#test\_performance1()](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/test/java/com/ottogroup/bi/spqr/pipeline/MicroPipelineTest.java)
 
