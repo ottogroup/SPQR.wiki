@@ -12,8 +12,11 @@ As the [default queue implementation](https://github.com/ottogroup/SPQR/blob/mas
 * using the temporary folder on disk (SATA)
 * using a ramdisk
 
+All times provided as milliseconds
+
 Setup|Messages|Duration (all)|Duration (single, avg)|Duration (single, min)|Duration (single, max)
 ---|---|---|---|---|---
+Temp|10.000.000|1258|0|7|0
 
 The test case can be found at [MicroPipelineTest#test\_performance1()](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/test/java/com/ottogroup/bi/spqr/pipeline/MicroPipelineTest.java)
 
