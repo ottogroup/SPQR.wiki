@@ -9,3 +9,6 @@ For example, the mailbox is not a [pipeline component](https://github.com/ottogr
 As an introduction to SPQR we recommend reading about the event processing paradigm that the framework follows: [pipelines](https://github.com/ottogroup/SPQR/wiki/Pipelines). You will learn about [micro pipelines](https://github.com/ottogroup/SPQR/wiki/Micro-Pipeline), [macro pipelines](https://github.com/ottogroup/SPQR/wiki/Macro-Pipeline), [data sources](https://github.com/ottogroup/SPQR/wiki/Source), [operators](https://github.com/ottogroup/SPQR/wiki/Operator) and [emitters](https://github.com/ottogroup/SPQR/wiki/Emitter).
 
 If you want to start immediately, the [build and deployment instructions](https://github.com/ottogroup/SPQR/wiki/Build-and-Deployment-instructions) will guide you the way ;-)
+
+## Performance
+If you are interested in some performance numbers, please check out our [dedicated page](https://github.com/ottogroup/SPQR/wiki/Performance) which provides a little overview on numbers,
