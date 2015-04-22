@@ -2,6 +2,7 @@
 
 * [Twitter to Kafka bridge](https://github.com/ottogroup/SPQR/wiki/Twitter-to-Kafka-pipeline)
 * [Webtrends to Kafka bridge](https://github.com/ottogroup/SPQR/wiki/Webtrends-to-Kafka-pipeline)
+* [Webtrends Content Filter](https://github.com/ottogroup/SPQR/wiki/Webtrends-Content-Filter-Tutorial)
 
 # SPQR component implementation
 
