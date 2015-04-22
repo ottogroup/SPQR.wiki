@@ -52,8 +52,8 @@ To submit [pipelines](https://github.com/ottogroup/SPQR/wiki/Pipelines) to a sta
 
 Operation|Method|URL
 ---|---|---
-Instantiation|POST|http://localhost:9090/pipelines (body holds configuration)
-Update|PUT|http://localhost:9090/pipelines/{pipelineId} (body holds configuration)
-Delete|DELETE|http://localhost:9090/pipelines/{pipelineId}
+Instantiation|POST|http://localhost:7070/pipelines (body holds configuration)
+Update|PUT|http://localhost:7070/pipelines/{pipelineId} (body holds configuration)
+Delete|DELETE|http://localhost:7070/pipelines/{pipelineId}
 
 In contrast to clustered mode the sender must take care of pipeline id uniqueness as normally the resource manager assigns these. 
