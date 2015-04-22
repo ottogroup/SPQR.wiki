@@ -19,7 +19,7 @@ To put the pipeline to life, we assume that you have a Kafka instance available 
 As the processing node comes with a set of pre-installed components, all you have to do, is POST the configuration shown below to:
 
 ```
-http://localhost:7070/pipelines
+curl -H "Content-Type: application/json" -X POST -d @PipelineDefinitionFile.json http://localhost:7070/pipelines/
 ```
 
 The response should look like the following and the Kafka topic should receive incoming data:
