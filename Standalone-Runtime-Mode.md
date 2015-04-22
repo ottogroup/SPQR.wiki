@@ -47,7 +47,6 @@ Stopping the processing node:
 /opt/transport/streaming/spqr/spqr-node/bin/spqr-node.sh stop
 ```
 
-
 # Submitting Pipeline Configuration
 To submit [pipelines](https://github.com/ottogroup/SPQR/wiki/Pipelines) to a standalone processing node the same URLs may be used compared to clustered environment where requests are typically send towards the resource manager:
 
