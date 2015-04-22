@@ -1,5 +1,6 @@
 - **[Home](Home)**
 - **[Build and Deployment instructions](Build and Deployment instructions)**
+- **[Pipelines](Pipelines)**
 - **[Emitter](Emitter)**
 - **[Source](Source)**
 - **[Operator](Operator)**
