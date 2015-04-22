@@ -1,6 +1,8 @@
 # SPQR pipeline deployment
 
 * [Twitter to Kafka bridge](https://github.com/ottogroup/SPQR/wiki/Twitter-to-Kafka-pipeline)
+* [Twitter Content Filter](https://github.com/ottogroup/SPQR/wiki/Twitter-Content-Filter-Tutorial)
+
 * [Webtrends to Kafka bridge](https://github.com/ottogroup/SPQR/wiki/Webtrends-to-Kafka-pipeline)
 * [Webtrends Content Filter](https://github.com/ottogroup/SPQR/wiki/Webtrends-Content-Filter-Tutorial)
 
