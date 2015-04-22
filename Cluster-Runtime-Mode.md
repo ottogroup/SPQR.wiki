@@ -21,8 +21,11 @@ The log should state somewhere that the processing node was successfully registe
 2015-04-16 15:18:03 INFO  SPQRNodeServer:76 - [resource manager [mode=REMOTE, protocol=http, host=localhost, port=9090]
 2015-04-16 15:18:04 INFO  SPQRNodeServer:84 - node successfully registered [id=037f38a6-e43b-11e4-9ca3-fc4dd4350f4b, proto=http, host=localhost, servicePort=7070, adminPort=7071]
 ```
-
 # Start / Stop
+Compared to [standalone runtime mode](https://github.com/ottogroup/SPQR/wiki/Standalone-Runtime-Mode) the cluster mode requires to start two different node types: the [resource manager](https://github.com/ottogroup/SPQR/wiki/Resource-Manager) and the [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node). As the processing nodes register themselves with an already running resource manager it is obviously required to run the latter first.
+
+### Start / Stop Resource Manager
+### Start / Stop Processing Node
 To start the processing node execute the [start/stop script](https://github.com/ottogroup/SPQR/blob/master/spqr-node/src/main/scripts/spqr-node.sh) located at /path/to/spqr/spqr-node/bin/spqr-node.sh
 
 The script requires you to reference a configuration file as well as the execution mode: start or stop. 
