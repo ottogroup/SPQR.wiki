@@ -18,4 +18,4 @@ The standalone or local mode allows to operate a [processing node](https://githu
 
 The cluster mode requires a _full blown_ environment and is intended for large and distributed setups.
 
-The best way to start working with SPQR is to set up a single-node environment (mode: local) to tryout things and get a feeling for the technology.
+The best way to start working with SPQR is to set up a [single-node environment](https://github.com/ottogroup/SPQR/wiki/Standalone-Runtime-Mode) (mode: local) to tryout things and get a feeling for the technology.
