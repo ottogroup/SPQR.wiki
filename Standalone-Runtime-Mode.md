@@ -2,7 +2,7 @@ The SPQR framework may be operated in two different modes: cluster or standalone
 
 In contrast to a clustered setup the user has to ensure the uniqueness of pipeline identifiers. Everything else is transparent compared to clustered environments. Thus the standalone mode is suited best for very small setups, isolated setups and testing.
 
-To operate a [processing node]() in standalone or local mode, the configuration must modified accordingly: (/path/to/spqr/spqr-node/etc/spqr-node.cfg) 
+To operate a [processing node]() in standalone or local mode, the configuration must modified accordingly: ([/path/to/spqr/spqr-node/etc/spqr-node.cfg](https://github.com/ottogroup/SPQR/blob/master/spqr-node/src/main/config/spqr-node.cfg)) 
 
 (remote resource manager)
 ```yaml
