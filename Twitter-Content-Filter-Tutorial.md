@@ -29,7 +29,7 @@ The matching events are finally written to [Kafka](http://kafka.apache.org) usin
 ## Deployment
 To put the pipeline to life, we assume that you have a Kafka instance available somewhere and that a [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node) is running in [standalone mode](https://github.com/ottogroup/SPQR/wiki/Standalone-Runtime-Mode) (to keep things simple). 
 
-As the processing node comes with a set of pre-installed components, all you have to do, is POST the configuration shown below to processing node running at port 7070 (localhost): (configuration is assumed to live inside file [twitter-filter-to-kafka.json](https://github.com/ottogroup/SPQR/blob/master/spqr-node/src/test/resources/twiter-filter-to-kafka.json))
+As the processing node comes with a set of pre-installed components, all you have to do, is POST the configuration shown below to processing node running at port 7070 (localhost): (configuration is assumed to live inside file [twitter-filter-to-kafka.json](https://github.com/ottogroup/SPQR/blob/master/spqr-node/src/test/resources/twitter-filter-to-kafka.json))
 
 ```
 curl -H "Content-Type: application/json" -X POST -d @twitter-filter-to-kafka.json http://localhost:7070/pipelines/
