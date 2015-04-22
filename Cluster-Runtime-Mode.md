@@ -1,4 +1,4 @@
-To operate a [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node) in cluster mode, the configuration must modified accordingly:
+To operate a [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node) in cluster mode, the configuration must modified accordingly: ([/path/to/spqr/spqr-node/etc/spqr-node.cfg](https://github.com/ottogroup/SPQR/blob/master/spqr-node/src/main/config/spqr-node.cfg)) 
 
 (local/standalone)
 ```yaml
