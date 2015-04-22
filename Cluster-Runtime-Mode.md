@@ -25,6 +25,27 @@ The log should state somewhere that the processing node was successfully registe
 Compared to [standalone runtime mode](https://github.com/ottogroup/SPQR/wiki/Standalone-Runtime-Mode) the cluster mode requires to start two different node types: the [resource manager](https://github.com/ottogroup/SPQR/wiki/Resource-Manager) and the [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node). As the processing nodes register themselves with an already running resource manager it is obviously required to run the latter first.
 
 ### Start / Stop Resource Manager
+To start the resource manager execute the [start/stop script](https://github.com/ottogroup/SPQR/blob/master/spqr-resman/src/main/scripts/spqr-resman.sh) located at /path/to/spqr/spqr-resman/bin/spqr-resman.sh
+
+The script requires you to reference a configuration file as well as the execution mode: start or stop. 
+
+```bash
+mnxfst@mnxfst-desktop:/opt/transport/spqr/spqr-resman/bin$ ./spqr-resman.sh 
+usage: spqr-resman.sh {start|stop} <configuration file>
+```
+
+Starting the resource manager:
+
+```bash
+/opt/transport/streaming/spqr/spqr-resman/bin/spqr-resman.sh start /opt/transport/streaming/spqr/spqr-resman/etc/spqr-resman.cfg
+```
+
+Stopping the resource manager:
+
+```bash
+/opt/transport/streaming/spqr/spqr-resman/bin/spqr-resman.sh stop
+```
+
 ### Start / Stop Processing Node
 To start the processing node execute the [start/stop script](https://github.com/ottogroup/SPQR/blob/master/spqr-node/src/main/scripts/spqr-node.sh) located at /path/to/spqr/spqr-node/bin/spqr-node.sh
 
