@@ -44,8 +44,7 @@ Starting the processing node:
 Stopping the processing node:
 
 ```bash
-cd /opt/transport/streaming/spqr/spqr-node/bin/
-./spqr-node.sh start ../etc/spqr-node.cfg
+/opt/transport/streaming/spqr/spqr-node/bin/spqr-node.sh stop
 ```
 
 
