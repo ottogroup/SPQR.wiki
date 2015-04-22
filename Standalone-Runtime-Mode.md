@@ -25,6 +25,30 @@ If the processing node is executed the log should state somewhere a hint on the 
 2015-04-16 14:11:31 INFO  SPQRNodeServer:89 - resource manager [mode=LOCAL]
 ```
 
+# Start / Stop
+To start the processing node execute the [start/stop script](https://github.com/ottogroup/SPQR/blob/master/spqr-node/src/main/scripts/spqr-node.sh) located at /path/to/spqr/spqr-node/bin/spqr-node.sh
+
+The script requires you to reference a configuration file as well as the execution mode: start or stop. 
+
+```bash
+mnxfst@mnxfst-desktop:/opt/transport/spqr/spqr-node/bin$ ./spqr-node.sh 
+usage: spqr-node.sh {start|stop} <configuration file>
+```
+
+Starting the processing node:
+
+```bash
+/opt/transport/streaming/spqr/spqr-node/bin/spqr-node.sh start /opt/transport/streaming/spqr/spqr-node/etc/spqr-node.cfg
+```
+
+Stopping the processing node:
+
+```bash
+cd /opt/transport/streaming/spqr/spqr-node/bin/
+./spqr-node.sh start ../etc/spqr-node.cfg
+```
+
+
 # Submitting Pipeline Configuration
 To submit [pipelines](https://github.com/ottogroup/SPQR/wiki/Pipelines) to a standalone processing node the same URLs may be used compared to clustered environment where requests are typically send towards the resource manager:
 
