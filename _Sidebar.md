@@ -2,4 +2,5 @@
 - **[Build and Deployment instructions](Build and Deployment instructions)**
 - **[Emitter](Emitter)**
 - **[Source](Source)**
+- **[Operator](Operator)**
 - **[Tutorials](Tutorials)**
