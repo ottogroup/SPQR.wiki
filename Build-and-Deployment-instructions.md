@@ -3,7 +3,7 @@ To build and deploy the SPQR components, please execute the build script provide
 
 ```bash
 cd git/spqr
-./build.sh /home/mnxfst/git/spqr/ /opt/transport/streaming/spqr/
+./build.sh /var/opt/git/spqr/ /opt/transport/streaming/spqr/
 ```
 (attention: **all folders must be as absolute paths**)
 
