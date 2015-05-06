@@ -2,7 +2,7 @@ The statistics collector which is located on pipeline level is (obviously) respo
 
 Technically, it is based on the same building blocks used to run and interconnect pipeline components: [queues](https://github.com/ottogroup/SPQR/wiki/Pipeline-Queues) and a modified [runtime environment](https://github.com/ottogroup/SPQR/wiki/Runtime-Environments).
 
-To keep away the burden of collecting statistical information from [pipeline components](https://github.com/ottogroup/SPQR/wiki/SPQR-component-annotation) and their developers, the [runtime environments](https://github.com/ottogroup/SPQR/wiki/Runtime-Environments) are put in charge of doing this job. As the environments are crucial for the overall pipeline performance the task of collecting and forwarding statistical information is upon a special [collector implementation](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/supervisor/MicroPipelineStatisticsCollector.java).
+To keep away the burden of collecting statistical information from [pipeline components](https://github.com/ottogroup/SPQR/wiki/SPQR-component-annotation) and their developers, the [runtime environments](https://github.com/ottogroup/SPQR/wiki/Runtime-Environments) are put in charge of doing this job. As the environments are crucial for the overall pipeline performance the task of collecting and forwarding statistical information is upon a special [collector implementation](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/stats/MicroPipelineStatisticsCollector.java).
 
 Therefore each one gains access to a special queue created for and assigned to _each_ pipeline named _pipelinestats_. 
 
