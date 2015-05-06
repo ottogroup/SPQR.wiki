@@ -4,9 +4,6 @@ Technically, it is based on the same building blocks used to run and interconnec
 
 To keep away the burden of collecting statistical information from [pipeline components](https://github.com/ottogroup/SPQR/wiki/SPQR-component-annotation) and their developers, the [runtime environments](https://github.com/ottogroup/SPQR/wiki/Runtime-Environments) are put in charge of doing this job. As the environments are crucial for the overall pipeline performance the task of collecting and forwarding statistical information is upon a special [collector implementation](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/supervisor/MicroPipelineStatisticsCollector.java).
 
-
-
-
 Therefore each one gains access to a special queue created for and assigned to _each_ pipeline named _pipelinestats_. 
 
 All statistical information are put int
