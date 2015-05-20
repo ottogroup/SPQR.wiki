@@ -48,8 +48,55 @@ To export these values, the [queue interface](https://github.com/ottogroup/SPQR/
 
 As both, the [queue consumer](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/queue/StreamingMessageQueueConsumer.java) and the [queue producer](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/queue/StreamingMessageQueueProducer.java), may be fully detached from the underlying queue they are provided a setter for their counter as well.
 
-On each message insertion and each message retrieval the associated counter is incremented.
+On each message insertion and each message retrieval the associated counter is incremented:
 
+```java
+/**
+ * @see StreamingMessageQueueConsumer#next()
+ */
+public StreamingDataMessage next() {
+		
+  // check if a new message is available and read it from chronicle if possible
+  if(queueReader.nextIndex()) {
+    long timestamp = queueReader.readLong();
+    int bytes = queueReader.readInt();
+    byte[] body = new byte[bytes];
+    queueReader.read(body);
+    queueReader.finish();
+	
+    if(this.messageRetrievalCounter != null)
+      this.messageRetrievalCounter.inc();
+    
+    return new StreamingDataMessage(body, timestamp);
+  }
+  // otherwise return null;
+  return null;
+}
+```
+
+```java
+/**
+ * @see StreamingMessageQueueProducer#insert(StreamingDataMessage)
+ */
+public boolean insert(StreamingDataMessage message) {
+
+  if(message != null) {
+    synchronized (queueProducer) {
+      queueProducer.startExcerpt();
+      queueProducer.writeLong(message.getTimestamp());
+      queueProducer.writeInt(message.getBody().length);
+      queueProducer.write(message.getBody());
+      queueProducer.finish();
+ 
+      if(this.messageInsertionCounter != null)
+        this.messageInsertionCounter.inc();
+			
+      return true;
+    }
+  }
+  return false;
+}
+```
 ### Source
 Each [source](https://github.com/ottogroup/SPQR/wiki/Source) provides these metrics: (gathered by the surrounding [source runtime environment](https://github.com/ottogroup/SPQR/wiki/Source-Runtime-Environment))
 
@@ -57,7 +104,7 @@ Each [source](https://github.com/ottogroup/SPQR/wiki/Source) provides these metr
 
 To measure the number of processed messages between to collection cycles, the source environment receives a [counter](https://dropwizard.github.io/metrics/3.1.0/getting-started/#counters) which is provided through the associated [setter method](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/component/source/SourceRuntimeEnvironment.java).
 
-If a counter is attached (may it be during initialization or later) the environment increments it for each message received from the [source]():
+If a counter is attached (may it be during initialization or later) the environment increments it for each message received from the source:
 
 ```java
 public void onMessage(StreamingDataMessage message) {
