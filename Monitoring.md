@@ -7,6 +7,8 @@ Aside from any type of metrics gathered from SPQR components (infrastructure as 
 
 A data processor attached to the communication layer reads out all  monitoring events and handles them according to its configuration, eg. simple forward to [Graphite](http://graphite.wikidot.com/).
 
+Albeit each processing node is capable of forwarding its own monitoring data directly to a centralized handler (eg. Graphite), the framework requires all components to ingest their monitoring data into a central transport mechanism. Through this approach modifications on how monitoring data is processed is more centralized and easier to handle.
+
 # Monitoring layers
 To provide a full view on all aspects of a SPQR setup the monitoring differentiates between two layers:
 
