@@ -188,6 +188,35 @@ Each [emitter](https://github.com/ottogroup/SPQR/wiki/Emitter) provides these me
 * number of received messages (measured between to collection cycles)
 * message emit duration
 
+To measure the number of messages and their emit duration the emitter environment receives a [counter](https://dropwizard.github.io/metrics/3.1.0/getting-started/#counters) and a [timer](https://dropwizard.github.io/metrics/3.1.0/getting-started/#timers). Both are provided through the associated setter methods.
+
+If one them is attached the environment gathers values for it:
+
+```java
+public void run() {
+  StreamingMessageQueueWaitStrategy queueWaitStrategy = this.queueConsumer.getWaitStrategy();
+  while(running) {
+    try {
+      StreamingDataMessage message = queueWaitStrategy.waitFor(this.queueConsumer);
+      if(message != null && message.getBody() != null) {
+        Timer.Context timerContext = (this.messageEmitDurationTimer != null ? 
+              this.messageEmitDurationTimer.time() : null);
+
+        this.emitter.onMessage(message);
+					
+        if(timerContext != null)
+          timerContext.stop();
+
+        if(this.messageCounter != null)
+          this.messageCounter.inc();
+      } 
+    } catch(InterruptedException e) {
+    } catch(Exception e) {
+    }
+  }		
+}
+```
+
 ### Operating System
 
 # Monitoring data processing
