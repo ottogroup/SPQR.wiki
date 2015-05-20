@@ -41,15 +41,20 @@ The following paragraphs describe for each component type what kind of metrics a
 ### Queue
 Each queue provides these metrics: 
 
-* number of inserted into a queue (measured as absolute numbers between to collection cycles)
-* number of elements consumed from a queue (measured as absolute numbers between to collection cycles)
+* number of inserted into a queue (measured between to collection cycles)
+* number of elements consumed from a queue (measured between to collection cycles)
 
 ### Source
-Each source provides these metrics: (gathered by the surrounding [source runtime environment](https://github.com/ottogroup/SPQR/wiki/Source-Runtime-Environment))
+Each [source](https://github.com/ottogroup/SPQR/wiki/Source) provides these metrics: (gathered by the surrounding [source runtime environment](https://github.com/ottogroup/SPQR/wiki/Source-Runtime-Environment))
 
-* number of processed messages (measured as absolute numbers between to collection cycles)
+* number of processed messages (measured between to collection cycles)
+* message processing duration
 
 ### Direct Response Operator
+Each [direct response operator](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator) provides these metrics: (gathered by the surrounding [direct response operator runtime environment](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator-Runtime-Environment))
+
+* number of processed messages (measured between to collection cycles)
+* message processing duration
 
 ### Delayed Response Operator
 
