@@ -3,6 +3,8 @@ Tracking and monitoring the behavior of distributed stream processing applicatio
 # Basic requirements / setup
 Aside from any type of metrics gathered from SPQR components (infrastructure as well as pipelines) a unified layer is provided to receive and transport monitoring data. Technically spoken this is implemented by specialized [Apache Kafka topics](http://kafka.apache.org) that are accessible from any [processing node](https://github.com/ottogroup/SPQR/wiki/Processing-Node) and the [resource manager](https://github.com/ottogroup/SPQR/wiki/Resource-Manager).
 
+![Monitoring Setup (Overview)](https://github.com/ottogroup/SPQR/blob/master/monitoring-setup-overview.jpg)
+
 # Monitoring layers
 To provide a full view on all aspects of a SPQR setup the monitoring differentiates between two layers:
 
