@@ -57,6 +57,9 @@ Each [direct response operator](https://github.com/ottogroup/SPQR/wiki/Direct-Re
 * message processing duration
 
 ### Delayed Response Operator
+Each [delayed response operator](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator) provides these metrics: (gathered by the surrounding [delayed response operator runtime environment](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator-Runtime-Environment))
+
+* number of processed messages (measured between to collection cycles)
 
 ### Emitter
 
