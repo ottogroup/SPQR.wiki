@@ -48,10 +48,27 @@ To export these values, the [queue interface](https://github.com/ottogroup/SPQR/
 
 As both, the [queue consumer](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/queue/StreamingMessageQueueConsumer.java) and the [queue producer](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/queue/StreamingMessageQueueProducer.java), may be fully detached from the underlying queue they are provided a setter for their counter as well.
 
+On each message insertion and each message retrieval the associated counter is incremented.
+
 ### Source
 Each [source](https://github.com/ottogroup/SPQR/wiki/Source) provides these metrics: (gathered by the surrounding [source runtime environment](https://github.com/ottogroup/SPQR/wiki/Source-Runtime-Environment))
 
 * number of processed messages (measured between to collection cycles)
+
+To measure the number of processed messages between to collection cycles, the source environment receives a [counter](https://dropwizard.github.io/metrics/3.1.0/getting-started/#counters) which is provided through the associated [setter method](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/component/source/SourceRuntimeEnvironment.java).
+
+If a counter is attached (may it be during initialization or later) the environment increments it for each message received from the [source]():
+
+```java
+public void onMessage(StreamingDataMessage message) {
+  this.queueProducer.insert(message);
+  this.queueProducer.getWaitStrategy().forceLockRelease();
+  
+  if(this.messageCounter != null)
+    this.messageCounter.inc();
+}
+```
+
 
 ### Direct Response Operator
 Each [direct response operator](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator) provides these metrics: (gathered by the surrounding [direct response operator runtime environment](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator-Runtime-Environment))
