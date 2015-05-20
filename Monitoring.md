@@ -5,7 +5,7 @@ Aside from any type of metrics gathered from SPQR components (infrastructure as 
 
 ![Monitoring Setup (Overview)](https://github.com/ottogroup/SPQR/blob/master/monitoring-setup-overview.jpg)
 
-
+A data processor attached to the communication layer reads out all  monitoring events and handles them according to its configuration, eg. simple forward to [Graphite](http://graphite.wikidot.com/).
 
 # Monitoring layers
 To provide a full view on all aspects of a SPQR setup the monitoring differentiates between two layers:
