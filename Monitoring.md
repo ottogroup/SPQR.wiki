@@ -48,7 +48,6 @@ Each queue provides these metrics:
 Each [source](https://github.com/ottogroup/SPQR/wiki/Source) provides these metrics: (gathered by the surrounding [source runtime environment](https://github.com/ottogroup/SPQR/wiki/Source-Runtime-Environment))
 
 * number of processed messages (measured between to collection cycles)
-* message processing duration
 
 ### Direct Response Operator
 Each [direct response operator](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator) provides these metrics: (gathered by the surrounding [direct response operator runtime environment](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator-Runtime-Environment))
@@ -62,6 +61,10 @@ Each [delayed response operator](https://github.com/ottogroup/SPQR/wiki/Delayed-
 * number of processed messages (measured between to collection cycles)
 
 ### Emitter
+Each [emitter](https://github.com/ottogroup/SPQR/wiki/Emitter) provides these metrics: (gathered by the surrounding [emitter runtime environment](https://github.com/ottogroup/SPQR/wiki/Emitter-Runtime-Environment))
+
+* number of received messages (measured between to collection cycles)
+* message emit duration
 
 ### Operating System
 
