@@ -9,7 +9,16 @@ To provide a full view on all aspects of a SPQR setup the monitoring differentia
 ## Infrastructure monitoring
 This layer focuses on monitoring infrastructure components like 
 
-* operating system
-* 
+* operating system (cpu, memory, disk, network, ...)
+* JVM
+
+All infrastructure monitoring features are turned on by default and must be deactivated explicitly as the provide a first indicator for any type of issues. 
 
 ## Pipeline monitoring
+This layer focuses on monitoring components that contribute to pipelines running on top of SQPR like
+
+* number of messages inside a pipeline
+* component specific processing duration 
+* arrival rate 
+* ...
+
