@@ -142,10 +142,10 @@ public void run() {
         .
         .		
 	if(timerContext != null)
-	  timerContext.stop();
+          timerContext.stop();
         
         if(this.messageCounter != null)
-	  this.messageCounter.inc();
+          this.messageCounter.inc();
       }
     } catch(InterruptedException e) {  
     } catch(Exception e) {
