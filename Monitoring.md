@@ -39,8 +39,15 @@ Instead of re-inventing the wheel and to keep things simple, SPQR utilizes the [
 The following paragraphs describe for each component type what kind of metrics are gathered and how this is implemented.
 
 ### Queue
+Each queue provides these metrics: 
+
+* number of inserted into a queue (measured as absolute numbers between to collection cycles)
+* number of elements consumed from a queue (measured as absolute numbers between to collection cycles)
 
 ### Source
+Each source provides these metrics: (gathered by the surrounding [source runtime environment](https://github.com/ottogroup/SPQR/wiki/Source-Runtime-Environment))
+
+* number of processed messages (measured as absolute numbers between to collection cycles)
 
 ### Direct Response Operator
 
@@ -48,5 +55,6 @@ The following paragraphs describe for each component type what kind of metrics a
 
 ### Emitter
 
+### Operating System
 
 # Monitoring data processing
