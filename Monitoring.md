@@ -141,7 +141,7 @@ public void run() {
         .
         .
         .		
-	if(timerContext != null)
+        if(timerContext != null)
           timerContext.stop();
         
         if(this.messageCounter != null)
@@ -158,6 +158,29 @@ public void run() {
 Each [delayed response operator](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator) provides these metrics: (gathered by the surrounding [delayed response operator runtime environment](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator-Runtime-Environment))
 
 * number of processed messages (measured between to collection cycles)
+
+As the processing duration is somehow fixed for the this operator type, it measures only the number of received messages - compared to the direct response operator. In order to count messages between two collection cycles it receives a [counter](https://dropwizard.github.io/metrics/3.1.0/getting-started/#counters) through the associated setter method.
+
+If the counter is attached the environment gathers values for it:
+
+```java
+public void run() {
+  while(running) {
+    try {
+      StreamingDataMessage message = this.consumerQueueWaitStrategy.waitFor(this.queueConsumer); 
+      if(message != null && message.getBody() != null) {
+        this.delayedResponseOperator.onMessage(message);
+        this.responseWaitStrategy.onMessage(message);
+					
+        if(this.messageCounter != null)
+          this.messageCounter.inc();
+      }
+    } catch(InterruptedException e) {
+    } catch(Exception e) {
+    }
+  }
+}
+```
 
 ### Emitter
 Each [emitter](https://github.com/ottogroup/SPQR/wiki/Emitter) provides these metrics: (gathered by the surrounding [emitter runtime environment](https://github.com/ottogroup/SPQR/wiki/Emitter-Runtime-Environment))
