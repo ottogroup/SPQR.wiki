@@ -1,5 +1,8 @@
 Tracking and monitoring the behavior of distributed stream processing applications is one of the real challenges aside from their implementation. To prevent devops and ops teams from operating a SPQR infrastructure blindfolded the framework provides tunable monitoring features which support in-depth as well as high-level overview on different layers.
 
+# Basic requirements / setup
+Aside from any type of metrics gathered from SPQR components (infrastructure as well as pipelines) a unified layer is provided to receive and transport monitoring data. Technically spoken this is implemented by specialized [Apache Kafka topics](http://kafka.apache.org)
+
 # Monitoring layers
 To provide a full view on all aspects of a SPQR setup the monitoring differentiates between two layers:
 
