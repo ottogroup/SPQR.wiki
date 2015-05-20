@@ -38,6 +38,8 @@ Instead of re-inventing the wheel and to keep things simple, SPQR utilizes the [
 
 The following paragraphs describe for each component type what kind of metrics are gathered and how this is implemented.
 
+Note: although the metric instances could be provided by component constructors, they are attached to them through setters. This way it is possible to attach and detach the metrics during runtime, turning them on and off as required.
+
 ### Queue
 Each queue provides these metrics: 
 
@@ -116,12 +118,41 @@ public void onMessage(StreamingDataMessage message) {
 }
 ```
 
-
 ### Direct Response Operator
 Each [direct response operator](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator) provides these metrics: (gathered by the surrounding [direct response operator runtime environment](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator-Runtime-Environment))
 
 * number of processed messages (measured between to collection cycles)
 * message processing duration
+
+To measure the number of messages and their processing duration the direct response operator environment receives a [counter](https://dropwizard.github.io/metrics/3.1.0/getting-started/#counters) and a [timer](https://dropwizard.github.io/metrics/3.1.0/getting-started/#timers). Both are provided through the associated setter methods.
+
+If one them is attached the environment gathers values for it:
+
+```java
+public void run() {
+  while(running) {
+    try {				
+      StreamingDataMessage message = this.consumerQueueWaitStrategy.waitFor(this.queueConsumer);
+      if(message != null && message.getBody() != null) {
+        Timer.Context timerContext = (this.messageProcessingTimer != null ? 
+                          this.messageProcessingTimer.time() : null);
+
+        StreamingDataMessage[] responseMessages = this.directResponseOperator.onMessage(message);
+        .
+        .
+        .		
+	if(timerContext != null)
+	  timerContext.stop();
+        
+        if(this.messageCounter != null)
+	  this.messageCounter.inc();
+      }
+    } catch(InterruptedException e) {  
+    } catch(Exception e) {
+    }
+  }		
+}	
+```
 
 ### Delayed Response Operator
 Each [delayed response operator](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator) provides these metrics: (gathered by the surrounding [delayed response operator runtime environment](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator-Runtime-Environment))
