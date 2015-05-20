@@ -7,5 +7,9 @@ To provide a full view on all aspects of a SPQR setup the monitoring differentia
 * pipelines (functional view)
 
 ## Infrastructure monitoring
+This layer focuses on monitoring infrastructure components like 
+
+* operating system
+* 
 
 ## Pipeline monitoring
