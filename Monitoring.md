@@ -14,6 +14,8 @@ This layer focuses on monitoring infrastructure components like
 
 All infrastructure monitoring features are turned on by default and must be deactivated explicitly as the provide a first indicator for any type of issues. 
 
+Each processing node continuously collects monitoring data, adds node specific identifiers to differentiate them among other monitoring data and forwards them into the transportation layer.
+
 ## Pipeline monitoring
 This layer focuses on monitoring components that contribute to pipelines running on top of SQPR like
 
