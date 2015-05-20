@@ -44,7 +44,7 @@ Each queue provides these metrics:
 * number of inserted into a queue (measured between to collection cycles)
 * number of elements consumed from a queue (measured between to collection cycles)
 
-To export these values, the [queue interface](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/queue/StreamingMessageQueue.java) 
+To export these values, the [queue interface](https://github.com/ottogroup/SPQR/blob/master/spqr-micro-pipeline/src/main/java/com/ottogroup/bi/spqr/pipeline/queue/StreamingMessageQueue.java) provides two setter methods for attaching [counters](https://dropwizard.github.io/metrics/3.1.0/getting-started/#counters) to track the number of messages inserted to and retrieved from a queue. 
 
 ### Source
 Each [source](https://github.com/ottogroup/SPQR/wiki/Source) provides these metrics: (gathered by the surrounding [source runtime environment](https://github.com/ottogroup/SPQR/wiki/Source-Runtime-Environment))
