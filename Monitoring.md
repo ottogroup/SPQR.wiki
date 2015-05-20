@@ -36,5 +36,17 @@ This layer focuses on monitoring components that contribute to pipelines running
 ## Implementation
 Instead of re-inventing the wheel and to keep things simple, SPQR utilizes the [metrics library](https://dropwizard.github.io/metrics/) provided by [dropwizard](http://www.dropwizard.io/) to gather metrics on all layers mentioned above.
 
+The following paragraphs describe for each component type what kind of metrics are gathered and how this is implemented.
+
+### Queue
+
+### Source
+
+### Direct Response Operator
+
+### Delayed Response Operator
+
+### Emitter
+
 
 # Monitoring data processing
