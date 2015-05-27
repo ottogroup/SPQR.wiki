@@ -99,6 +99,23 @@ public boolean insert(StreamingDataMessage message) {
   return false;
 }
 ```
+
+To enable metrics on queue extend the configuration by adding _attachRetrievalCounter_ and _attachInsertionCounter_: 
+
+```YAML
+{
+  "id" : "webtrends-to-kafka",
+  "queues" : [ {
+    "id" : "webtrends-content",
+    "attachInsertionCounter": true,
+    "attachRetrievalCounter": true,
+    "queueSettings" : null
+  } ],
+  "components" : [ { ... } 
+  ]
+}
+```
+
 ### Source
 Each [source](https://github.com/ottogroup/SPQR/wiki/Source) provides these metrics: (gathered by the surrounding [source runtime environment](https://github.com/ottogroup/SPQR/wiki/Source-Runtime-Environment))
 
