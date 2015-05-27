@@ -217,6 +217,36 @@ public void run() {
 }
 ```
 
-### Operating System
+### Processing Node / Operating System Layer
+Aside from pipeline component monitoring the framework supports gathering metrics from the underlying server implementation. These include metrics on
+
+* class loading
+* file descriptors
+* garbage collection
+* memory usage
+* thread state
+
+To enable metrics on this layer, insert the following snippet to spqr-node.cfg underneath the _spqrNode_ element:
+
+```YAML
+spqrNode:
+  ...
+  spqrMetrics:
+    attachMemoryUsageMetricCollector: true
+    attachFileDescriptorMetricCollector: true
+    attachClassLoadingMetricCollector: true
+    attachGCMetricCollector: true
+    attachThreadStateMetricCollector: true
+    metricsReporter:
+    - id: "kafka"
+      type: "KAFKA"
+      period: 5
+      settings:
+        zookeeperConnect: "localhost:2181"
+        brokerList: "localhost:9092"
+        topicId: "nodemetrics"
+        clientId: "sampleClient"  
+```
+The snippet enables all five collectors and activates a reporter which exports all metrics to configured [Kafka topic](http://kafka.apache.org).
 
 # Monitoring data processing
