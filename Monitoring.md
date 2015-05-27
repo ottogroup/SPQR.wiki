@@ -307,6 +307,32 @@ To enable metrics on emitters extend the configuration by adding _attachMessageC
   },
 ```
 
+### Reporter Activation (on pipeline)
+To activate the configured metrics collection, they need to be reported to a destination:
+
+```json
+{
+  "id" : "webtrends-to-kafka",
+  "queues" : [ {
+    "id" : "webtrends-content",
+    "queueSettings" : null
+  } ],
+  "metricsReporter":[{
+     "id":"kafka-export",
+     "type":"KAFKA",
+     "period":1,
+     "settings":{
+         "zookeeperConnect":"localhost:2181",
+         "brokerList":"localhost:9092",
+         "topicId":"testTopic",
+         "clientId":"testClient"
+     }
+  }]
+  ....
+```
+This configuration exports metrics (components and queues) to kafka with a period of 1 second.
+
+
 ### Processing Node / Operating System Layer
 Aside from pipeline component monitoring the framework supports gathering metrics from the underlying server implementation. These include metrics on
 
