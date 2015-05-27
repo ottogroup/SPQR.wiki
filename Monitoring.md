@@ -135,6 +135,24 @@ public void onMessage(StreamingDataMessage message) {
 }
 ```
 
+To enable metrics on sources extend the configuration by adding _attachMessageCounter_:
+
+```YAML
+{
+  "id" : "webtrends-to-kafka",
+  "queues" : [ { ... } ],
+  "components" : [ {
+    "id" : "webtrends-stream-reader",
+    "type" : "SOURCE",
+    "name" : "webtrendsSource",
+    "version" : "0.0.1",
+    "attachMessageCounter": true,
+    "settings" : { ...
+    },
+    ...
+  },
+```
+
 ### Direct Response Operator
 Each [direct response operator](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator) provides these metrics: (gathered by the surrounding [direct response operator runtime environment](https://github.com/ottogroup/SPQR/wiki/Direct-Response-Operator-Runtime-Environment))
 
@@ -171,6 +189,25 @@ public void run() {
 }	
 ```
 
+To enable metrics on direct response operators extend the configuration by adding _attachMessageCounter_ and _attachProcessingTimer_:
+
+```YAML
+{
+  "id" : "webtrends-to-kafka",
+  "queues" : [ { ... } ],
+  "components" : [ {
+    "id" : "webtrends-stream-filter",
+    "type" : "DIRECT_RESPONSE_OPERATOR",
+    "name" : "jsonContentFilter",
+    "version" : "0.0.1",
+    "attachMessageCounter": true,
+    "attachProcessingTimer": true,
+    "settings" : { ...
+    },
+    ...
+  },
+```
+
 ### Delayed Response Operator
 Each [delayed response operator](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator) provides these metrics: (gathered by the surrounding [delayed response operator runtime environment](https://github.com/ottogroup/SPQR/wiki/Delayed-Response-Operator-Runtime-Environment))
 
@@ -197,6 +234,23 @@ public void run() {
     }
   }
 }
+```
+To enable metrics on delayed response operators extend the configuration by adding _attachMessageCounter_ 
+
+```YAML
+{
+  "id" : "webtrends-to-kafka",
+  "queues" : [ { ... } ],
+  "components" : [ {
+    "id" : "webtrends-stream-aggregator",
+    "type" : "DELAYED_RESPONSE_OPERATOR",
+    "name" : "jsonContentAggregator",
+    "version" : "0.0.1",
+    "attachMessageCounter": true,
+    "settings" : { ...
+    },
+    ...
+  },
 ```
 
 ### Emitter
@@ -232,6 +286,25 @@ public void run() {
     }
   }		
 }
+```
+
+To enable metrics on emitters extend the configuration by adding _attachMessageCounter_ and _attachProcessingTimer_:
+
+```YAML
+{
+  "id" : "webtrends-to-kafka",
+  "queues" : [ { ... } ],
+  "components" : [ {
+    "id" : "kafka-emitter",
+    "type" : "EMITTER",
+    "name" : "kafkaEmitter",
+    "version" : "0.0.1",
+    "attachMessageCounter": true,
+    "attachProcessingTimer": true,
+    "settings" : { ...
+    },
+    ...
+  },
 ```
 
 ### Processing Node / Operating System Layer
