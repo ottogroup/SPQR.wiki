@@ -10,3 +10,4 @@ To solve this one two options were available:
 * stick with the indexed chronicle implementation and introduce rolling files handling on top 
 
 One technical aspect of SPQR is to provide high throughput and low latency message handling. Therefore sticking with the existing implementation and adding missing features seems to be the natural decision. As another goal is to provide a running service soon not to loose any ground the decision was made to use the vanilla chronicle but keeping in mind the extension to an indexed chronicle implementation for a later version.
+
