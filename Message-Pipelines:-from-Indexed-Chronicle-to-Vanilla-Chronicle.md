@@ -11,3 +11,17 @@ To solve this one two options were available:
 
 One technical aspect of SPQR is to provide high throughput and low latency message handling. Therefore sticking with the existing implementation and adding missing features seems to be the natural decision. As another goal is to provide a running service soon not to loose any ground the decision was made to use the vanilla chronicle but keeping in mind the extension to an indexed chronicle implementation for a later version.
 
+## Replacing Indexed Chronicle with Vanilla Chronicle
+As the chronicle queue follows a strict interface based architecture replacing the existing indexed chronicle based implementation by a vanilla chronicle based one was as easy as this:
+
+```java
+public class DefaultStreamingMessageQueue {
+  ...
+  public void initialize(Properties properties) throws RequiredInputMissingException {
+    ...
+    this.chronicle = ChronicleQueueBuilder.indexed(pathToChronicle).build();
+    ...
+  }
+  ...
+}
+```
