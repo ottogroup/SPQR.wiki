@@ -25,3 +25,16 @@ public class DefaultStreamingMessageQueue {
   ...
 }
 ```
+replaced by
+
+```java
+public class DefaultStreamingMessageQueue {
+  ...
+  public void initialize(Properties properties) throws RequiredInputMissingException {
+    ...
+    this.chronicle = ChronicleQueueBuilder.vanilla(pathToChronicle).build();
+    ...
+  }
+  ...
+}
+```
